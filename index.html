@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABDULLAH SHEIKH — Digital Marketing Strategist × Full-Stack Web & AI Builder</title>
+  <meta name="description" content="Abdullah Sheikh — Founder of ABDX Marketing. Digital Marketing Strategist, Full-Stack Web & AI Builder based in Gujranwala, Pakistan." />
+
+  <!-- Google Fonts: Syne, Instrument Serif (Italic), Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            void: '#050505',
+            surface: '#0A0A0A',
+            elevated: '#101010',
+            hairline: '#1C1C1C',
+            bone: '#F5F5F0',
+            ash: '#8A8A82',
+            champagne: '#E6D5B8',
+          },
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            serifItalic: ['Instrument Serif', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lenis Smooth Scroll & GSAP + ScrollTrigger -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    :root {
+      --bg-void: #050505;
+      --bg-surface: #0A0A0A;
+      --hairline: #1C1C1C;
+      --bone: #F5F5F0;
+      --ash: #8A8A82;
+      --champagne: #E6D5B8;
+      --mouse-x: 50vw;
+      --mouse-y: 50vh;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--bg-void);
+      color: var(--bone);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--bone);
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    ::selection {
+      background: #F5F5F0;
+      color: #050505;
+    }
+
+    ::-webkit-scrollbar {
+      width: 3px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050505;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2C2C2A;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #F5F5F0;
+    }
+
+    /* Architectural Subtle Grid + Film Grain Noise Overlay */
+    .architectural-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 96px 96px;
+    }
+
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .cursor-ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: radial-gradient(
+        650px circle at var(--mouse-x) var(--mouse-y),
+        rgba(230, 213, 184, 0.045),
+        transparent 75%
+      );
+    }
+
+    /* Top 1px Scrubbed Scroll Progress Bar */
+    #scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 1px;
+      width: 0%;
+      z-index: 110;
+      background: linear-gradient(90deg, #8A8A82 0%, #E6D5B8 55%, #F5F5F0 100%);
+      pointer-events: none;
+    }
+
+    /* Terminal Boot Preloader */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #050505;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.75rem 2.25rem;
+      transition: transform 0.78s cubic-bezier(0.76, 0, 0.24, 1);
+    }
+    #preloader.is-complete {
+      transform: translateY(-100%);
+      pointer-events: none;
+    }
+
+    /* Masked Line Reveals */
+    .line-mask {
+      overflow: hidden;
+      display: block;
+    }
+    .line-inner {
+      display: block;
+      will-change: transform, opacity;
+    }
+
+    /* Kinetic Outline Display Text */
+    .display-outline {
+      color: transparent;
+      -webkit-text-stroke: 1.25px rgba(245, 245, 240, 0.75);
+      transition: color 0.35s ease, -webkit-text-stroke 0.35s ease;
+    }
+    .display-outline:hover {
+      color: #F5F5F0;
+      -webkit-text-stroke: 1.25px #F5F5F0;
+    }
+
+    /* Traveling Beam Hairline in Hero Bottom Bar */
+    .beam-rail {
+      width: 1px;
+      height: 22px;
+      background: #1C1C1C;
+      position: relative;
+      overflow: hidden;
+    }
+    .beam-rail::after {
+      content: '';
+      position: absolute;
+      top: -100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, transparent, #F5F5F0, transparent);
+      animation: beamTravel 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    }
+    @keyframes beamTravel {
+      0% { top: -100%; }
+      100% { top: 100%; }
+    }
+
+    /* Dual Counter-Scrolling Velocity Marquee */
+    .marquee-row {
+      display: flex;
+      width: 100%;
+      overflow: hidden;
+      user-select: none;
+    }
+    .marquee-track {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      white-space: nowrap;
+      will-change: transform;
+    }
+    .marquee-outline {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(245, 245, 240, 0.3);
+    }
+    .star-spin {
+      display: inline-block;
+      animation: starRotate 11s linear infinite;
+    }
+    @keyframes starRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Word-by-Word Scroll Illumination */
+    .manifesto-word {
+      display: inline-block;
+      opacity: 0.14;
+      will-change: opacity;
+    }
+
+    /* Horizontal Scroll Track */
+    .horizontal-card {
+      flex: 0 0 auto;
+      width: min(86vw, 480px);
+      transition: border-color 0.35s ease, background-color 0.35s ease, transform 0.35s ease;
+    }
+    .horizontal-card.is-active {
+      border-color: #E6D5B8;
+      background-color: #0E0E0D;
+    }
+
+    /* Sticky Stacking Full-Screen Project Cards */
+    .stack-card-wrapper {
+      position: sticky;
+      top: 84px;
+      margin-bottom: 3.5rem;
+      will-change: transform, filter;
+      transform-origin: center top;
+    }
+    .stack-card-wrapper:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Slide-Over Case Study Drawer */
+    .spec-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .spec-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .spec-drawer {
+      transform: translateX(100%);
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .spec-backdrop.is-open .spec-drawer {
+      transform: translateX(0%);
+    }
+
+    /* Toast Notification */
+    #copy-toast {
+      transform: translateY(24px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.32s ease;
+    }
+    #copy-toast.is-visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+
+<body class="bg-void text-bone antialiased selection:bg-bone selection:text-void">
+  <!-- Background Architectural Grid, Noise & Ambient Spotlight -->
+  <div class="architectural-grid" aria-hidden="true"></div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="cursor-ambient" aria-hidden="true"></div>
+
+  <!-- 1px Top Fixed Scroll Progress Bar -->
+  <div id="scroll-progress-bar" aria-hidden="true"></div>
+
+  <!-- Terminal Boot Preloader -->
+  <div id="preloader" aria-hidden="true">
+    <div class="flex items-center justify-between font-mono text-[11px] tracking-[0.18em] text-ash uppercase">
+      <span>ABDX.SYS // SCROLL ENGINE</span>
+      <span>32.18°N / 74.19°E</span>
+    </div>
+    <div class="max-w-md w-full mx-auto">
+      <div class="flex items-center justify-between font-mono text-xs text-bone mb-2.5">
+        <span>INITIALIZING CHOREOGRAPHY</span>
+        <span id="loader-num" class="text-champagne">00%</span>
+      </div>
+      <div class="w-full h-[1px] bg-hairline overflow-hidden">
+        <div id="loader-bar" class="h-full bg-bone w-0"></div>
+      </div>
+    </div>
+    <div class="flex items-center justify-between font-mono text-[11px] tracking-[0.16em] text-ash uppercase">
+      <span>ABDULLAH SHEIKH</span>
+      <span>GUJRANWALA, PK</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       1. FIXED MINIMAL HUD TOP BAR
+  ========================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-void/85 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-10 h-14 sm:h-16 flex items-center justify-between gap-4">
+      <!-- Brand Identity -->
+      <a href="#hero-track" class="magnetic font-display font-extrabold text-xs sm:text-sm tracking-[0.12em] uppercase text-bone hover:text-champagne transition-colors shrink-0">
+        ABDULLAH SHEIKH
+      </a>
+
+      <!-- Live Availability Pill -->
+      <div class="hidden xl:flex items-center gap-2.5 px-3.5 py-1 rounded-full border border-hairline bg-surface">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+        </span>
+        <span class="font-mono text-[10px] tracking-[0.16em] text-ash uppercase">
+          OPEN TO WORK — REMOTE / WORLDWIDE
+        </span>
+      </div>
+
+      <!-- Navigation Index Links + CTA -->
+      <div class="flex items-center gap-4 sm:gap-6">
+        <nav class="hidden md:flex items-center gap-5 font-mono text-[11px] tracking-[0.14em] text-ash uppercase">
+          <a href="#about-track" class="hover:text-bone transition-colors">01 / ABOUT</a>
+          <a href="#expertise-track" class="hover:text-bone transition-colors">02 / EXPERTISE</a>
+          <a href="#impact" class="hover:text-bone transition-colors">03 / IMPACT</a>
+          <a href="#work" class="hover:text-bone transition-colors">04 / WORK</a>
+        </nav>
+
+        <a href="#contact" class="magnetic inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-hairline hover:border-bone bg-surface font-mono text-[11px] tracking-[0.14em] text-bone uppercase transition-colors shrink-0">
+          <span>LET'S TALK</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. PINNED HERO SCROLL STAGE (180VH TRACK + STICKY 100VH)
+  ========================================================== -->
+  <section id="hero-track" class="relative h-[180vh] z-10">
+    <div id="hero-sticky" class="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between pt-20 sm:pt-24 pb-5 px-5 sm:px-10 max-w-[1440px] mx-auto border-x border-hairline/60">
+      <!-- Center Monumental Typography Stack -->
+      <div id="hero-stage-content" class="my-auto py-4 sm:py-8 will-change-transform">
+        <!-- Eyebrow Subtitle -->
+        <div class="line-mask mb-5 sm:mb-7">
+          <p class="line-inner hero-entrance font-mono text-[11px] sm:text-xs tracking-[0.2em] text-champagne uppercase">
+            DIGITAL MARKETING STRATEGIST × FULL-STACK WEB &amp; AI BUILDER
+          </p>
+        </div>
+
+        <!-- 3 Monumental Lines with Scrubbed Opposite Horizontal Split -->
+        <h1 class="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.88] text-[2.95rem] sm:text-7xl md:text-8xl lg:text-[7.1rem] xl:text-[8.2rem] text-bone mb-7 sm:mb-10 select-none">
+          <!-- Line 1: Scrubs Left -->
+          <span class="line-mask">
+            <span id="hero-line-1" class="line-inner hero-entrance flex flex-wrap items-center gap-3 sm:gap-5">
+              <span>I BUILD</span>
+              <span class="font-mono font-medium text-[11px] sm:text-xs tracking-[0.16em] text-champagne border border-hairline bg-surface px-3.5 py-1.5 rounded-full align-middle">
+                (EST. 2024)
+              </span>
+            </span>
+          </span>
+
+          <!-- Line 2: Scrubs Right (Solid / Outlined Kinetic Contrast) -->
+          <span class="line-mask">
+            <span id="hero-line-2" class="line-inner hero-entrance display-outline">
+              SYSTEMS
+            </span>
+          </span>
+
+          <!-- Line 3: Scrubs Left -->
+          <span class="line-mask">
+            <span id="hero-line-3" class="line-inner hero-entrance flex flex-wrap items-baseline gap-3 sm:gap-5">
+              <span>THAT</span>
+              <span class="font-serifItalic italic font-normal lowercase tracking-normal text-[3.7rem] sm:text-[5.5rem] md:text-[7rem] lg:text-[8.5rem] xl:text-[9.6rem] text-champagne pr-2">
+                scale.
+              </span>
+            </span>
+          </span>
+        </h1>
+
+        <!-- Copy & Magnetic CTAs -->
+        <div id="hero-sub-row" class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-end pt-6 border-t border-hairline">
+          <div class="lg:col-span-7">
+            <div class="line-mask">
+              <p class="line-inner hero-entrance text-sm sm:text-base md:text-lg text-ash leading-relaxed max-w-2xl">
+                The gap between clicks and revenue is execution. I close it — wiring Meta/Google Ads, high-converting web architecture, and AI workflows into systems that scale.
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-wrap sm:flex-nowrap items-center gap-3 lg:justify-end hero-entrance">
+            <a href="#work" class="magnetic group w-full sm:w-auto justify-center inline-flex items-center gap-3 px-6 sm:px-7 py-3.5 sm:py-4 rounded-full bg-bone text-void font-mono text-xs tracking-[0.14em] font-semibold uppercase hover:bg-champagne transition-colors duration-300">
+              <span>See the work</span>
+              <span class="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
+            </a>
+
+            <a href="#contact" class="magnetic group w-full sm:w-auto justify-center inline-flex items-center gap-3 px-6 sm:px-7 py-3.5 sm:py-4 rounded-full bg-surface text-bone border border-hairline hover:border-bone font-mono text-xs tracking-[0.14em] uppercase transition-colors duration-300">
+              <span>Start a project</span>
+              <span class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Telemetry Bar -->
+      <div class="pt-4 border-t border-hairline grid grid-cols-1 sm:grid-cols-3 items-center gap-2.5 font-mono text-[10px] sm:text-[11px] tracking-[0.14em] text-ash uppercase">
+        <div class="flex items-center justify-center sm:justify-start gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+          <span>32.18°N / 74.19°E — GUJRANWALA</span>
+        </div>
+
+        <a href="#marquee-band" class="flex flex-col items-center justify-center gap-1 text-bone/80 hover:text-bone transition-colors">
+          <span class="text-[10px] tracking-[0.22em] animate-pulse">SCROLL TO INITIALIZE</span>
+          <div class="beam-rail"></div>
+        </a>
+
+        <div class="flex items-center justify-center sm:justify-end gap-2 text-bone/90">
+          <span class="text-emerald-400">●</span>
+          <span id="live-clock">LOCAL --:--:-- GMT+5</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. DUAL COUNTER-SCROLLING VELOCITY MARQUEE BAND
+  ========================================================== -->
+  <section id="marquee-band" class="relative z-20 bg-surface border-y border-hairline py-6 sm:py-8 overflow-hidden">
+    <!-- Track 1: Scrolls Left + Accelerates & Skews on Scroll Velocity -->
+    <div id="marquee-row-1" class="marquee-row mb-2.5 sm:mb-3.5">
+      <div class="marquee-track font-display font-extrabold text-xl sm:text-3xl md:text-4xl tracking-[-0.02em] text-bone uppercase">
+        <span class="mx-4">ABDX MARKETING</span>
+        <span class="star-spin text-champagne mx-2 text-lg sm:text-2xl">✦</span>
+        <span class="mx-4">FULL-STACK WEB BUILDER</span>
+        <span class="star-spin text-ash mx-2 text-lg sm:text-2xl">✦</span>
+        <span class="mx-4">META &amp; GOOGLE ADS</span>
+        <span class="star-spin text-champagne mx-2 text-lg sm:text-2xl">✦</span>
+        <span class="mx-4">AI AUTOMATION WORKFLOWS</span>
+        <span class="star-spin text-ash mx-2 text-lg sm:text-2xl">✦</span>
+        <span class="mx-4">UI/UX WEB ARCHITECTURE</span>
+        <span class="star-spin text-champagne mx-2 text-lg sm:text-2xl">✦</span>
+        <span class="mx-4">LOCAL SEO &amp; GROWTH</span>
+        <span class="star-spin text-ash mx-2 text-lg sm:text-2xl">✦</span>
+      </div>
+      <div class="marquee-track font-display font-extrabold text-xl sm:text-3xl md:text-4xl tracking-[-0.02em] text-bone uppercase" aria-hidden="true">
+        <span class="mx-4">ABDX MARKETING</span>
+        <span class="star-spin text-champagne mx-2 text-lg sm:text-2xl">✦</span>
+        <span class="mx-4">FULL-STACK WEB BUILDER</span>
+        <span class="star-spin text-ash mx-2 text-lg sm:text-2xl">✦</span>
+        <span class="mx-4">META &amp; GOOGLE ADS</span>
+        <span class="star-spin text-champagne mx-2 text-lg sm:text-2xl">✦</span>
+        <span class="mx-4">AI AUTOMATION WORKFLOWS</span>
+        <span class="star-spin text-ash mx-2 text-lg sm:text-2xl">✦</span>
+        <span class="mx-4">UI/UX WEB ARCHITECTURE</span>
+        <span class="star-spin text-champagne mx-2 text-lg sm:text-2xl">✦</span>
+        <span class="mx-4">LOCAL SEO &amp; GROWTH</span>
+        <span class="star-spin text-ash mx-2 text-lg sm:text-2xl">✦</span>
+      </div>
+    </div>
+
+    <!-- Track 2: Reverse Direction + Velocity Skew -->
+    <div id="marquee-row-2" class="marquee-row">
+      <div class="marquee-track font-serifItalic italic font-normal text-2xl sm:text-4xl md:text-5xl tracking-normal lowercase text-bone/90">
+        <span class="mx-4">google certified</span>
+        <span class="star-spin text-champagne mx-2 text-lg sm:text-xl not-italic">✦</span>
+        <span class="mx-4 marquee-outline font-display font-bold uppercase text-xl sm:text-3xl not-italic">responsive frontend</span>
+        <span class="star-spin text-ash mx-2 text-lg sm:text-xl not-italic">✦</span>
+        <span class="mx-4">conversion architecture</span>
+        <span class="star-spin text-champagne mx-2 text-lg sm:text-xl not-italic">✦</span>
+        <span class="mx-4 marquee-outline font-display font-bold uppercase text-xl sm:text-3xl not-italic">brand identity</span>
+        <span class="star-spin text-ash mx-2 text-lg sm:text-xl not-italic">✦</span>
+        <span class="mx-4">e-commerce scaling</span>
+        <span class="star-spin text-champagne mx-2 text-lg sm:text-xl not-italic">✦</span>
+        <span class="mx-4 marquee-outline font-display font-bold uppercase text-xl sm:text-3xl not-italic">prompt engineering</span>
+        <span class="star-spin text-ash mx-2 text-lg sm:text-xl not-italic">✦</span>
+      </div>
+      <div class="marquee-track font-serifItalic italic font-normal text-2xl sm:text-4xl md:text-5xl tracking-normal lowercase text-bone/90" aria-hidden="true">
+        <span class="mx-4">google certified</span>
+        <span class="star-spin text-champagne mx-2 text-lg sm:text-xl not-italic">✦</span>
+        <span class="mx-4 marquee-outline font-display font-bold uppercase text-xl sm:text-3xl not-italic">responsive frontend</span>
+        <span class="star-spin text-ash mx-2 text-lg sm:text-xl not-italic">✦</span>
+        <span class="mx-4">conversion architecture</span>
+        <span class="star-spin text-champagne mx-2 text-lg sm:text-xl not-italic">✦</span>
+        <span class="mx-4 marquee-outline font-display font-bold uppercase text-xl sm:text-3xl not-italic">brand identity</span>
+        <span class="star-spin text-ash mx-2 text-lg sm:text-xl not-italic">✦</span>
+        <span class="mx-4">e-commerce scaling</span>
+        <span class="star-spin text-champagne mx-2 text-lg sm:text-xl not-italic">✦</span>
+        <span class="mx-4 marquee-outline font-display font-bold uppercase text-xl sm:text-3xl not-italic">prompt engineering</span>
+        <span class="star-spin text-ash mx-2 text-lg sm:text-xl not-italic">✦</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. PINNED SCROLL-SCRUBBED MANIFESTO (200VH STAGE)
+          (01 / ABOUT & PHILOSOPHY)
+  ========================================================== -->
+  <section id="about-track" class="relative h-[200vh] z-10">
+    <div class="sticky top-0 h-screen w-full flex flex-col justify-between pt-20 sm:pt-24 pb-8 px-5 sm:px-10 max-w-[1440px] mx-auto border-x border-b border-hairline bg-void/95">
+      <!-- Top Header Rail -->
+      <div class="flex items-center justify-between gap-4 pb-5 border-b border-hairline font-mono text-xs tracking-[0.18em] uppercase">
+        <span class="text-champagne">01 / ABOUT &amp; PHILOSOPHY</span>
+        <div class="flex items-center gap-3">
+          <span class="hidden sm:inline text-ash">SCROLL READOUT</span>
+          <span id="manifesto-pct" class="px-2.5 py-0.5 border border-hairline bg-surface text-bone">00%</span>
+        </div>
+      </div>
+
+      <!-- Center Scrubbed Word-by-Word Editorial Manifesto -->
+      <div class="my-auto py-6">
+        <p id="manifesto-text" class="font-display font-bold text-2xl sm:text-4xl md:text-5xl lg:text-[3.35rem] leading-[1.16] tracking-[-0.025em] text-bone max-w-6xl">
+          I am Abdullah Sheikh, Founder of ABDX Marketing and a Full-Stack Web &amp; AI Builder. I combine conversion-focused digital marketing, modern UI/UX web engineering, and AI automation to build brands and digital products that outperform.
+        </p>
+      </div>
+
+      <!-- Bottom Manifesto Progress Rail -->
+      <div class="pt-5 border-t border-hairline">
+        <div class="w-full h-[1px] bg-hairline mb-4 overflow-hidden">
+          <div id="manifesto-bar" class="h-full bg-champagne w-0"></div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] tracking-[0.16em] text-ash uppercase">
+          <span>FOUNDER, ABDX MARKETING • GUJRANWALA, PK</span>
+          <span>EXECUTION OVER THEORY</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. PINNED HORIZONTAL SCROLL-SCRUBBED EXPERTISE TRACK
+          (02 / CORE EXPERTISE — 01 TO 06)
+  ========================================================== -->
+  <section id="expertise-track" class="relative h-[320vh] z-10">
+    <div class="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between pt-20 sm:pt-24 pb-8 px-5 sm:px-10 max-w-[1440px] mx-auto border-x border-b border-hairline bg-void">
+      <!-- Top Section Header -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-hairline">
+        <div>
+          <span class="font-mono text-xs tracking-[0.18em] text-champagne uppercase block mb-2">02 / CORE EXPERTISE</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl md:text-5xl uppercase tracking-[-0.03em] text-bone">
+            ARCHITECTURAL <span class="font-serifItalic italic font-normal lowercase text-ash">capabilities.</span>
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-4 font-mono text-xs tracking-[0.16em]">
+          <span id="expertise-active-counter" class="text-champagne">01 / 06</span>
+          <span class="text-ash hidden sm:inline">SCROLL TO TRAVERSE →</span>
+        </div>
+      </div>
+
+      <!-- Horizontal Sliding Cards Viewport -->
+      <div class="my-auto py-4 overflow-visible">
+        <div id="expertise-horizontal-rail" class="flex items-stretch gap-5 sm:gap-7 will-change-transform">
+          <!-- Card 01 -->
+          <article class="horizontal-card is-active bg-surface border border-hairline p-7 sm:p-9 flex flex-col justify-between min-h-[340px] sm:min-h-[390px]" data-card-idx="0">
+            <div class="flex items-center justify-between pb-5 border-b border-hairline">
+              <span class="parallax-num font-display font-extrabold text-4xl sm:text-5xl text-champagne">01</span>
+              <span class="font-mono text-[10px] tracking-[0.18em] text-ash uppercase px-2.5 py-1 border border-hairline">PAID ACQUISITION</span>
+            </div>
+            <div class="my-6">
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-bone mb-3 leading-snug">
+                Performance Marketing (Meta &amp; Google Ads)
+              </h3>
+              <p class="text-sm sm:text-base text-ash leading-relaxed">
+                Google AI-Powered Performance Ads certified campaigns, conversion tracking, and full-funnel ROAS scaling for e-commerce &amp; local businesses.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-hairline font-mono text-[11px] tracking-[0.14em] text-bone/80 uppercase flex items-center justify-between">
+              <span>META • GOOGLE ADS • ROAS</span>
+              <span class="text-champagne">↗</span>
+            </div>
+          </article>
+
+          <!-- Card 02 -->
+          <article class="horizontal-card bg-surface border border-hairline p-7 sm:p-9 flex flex-col justify-between min-h-[340px] sm:min-h-[390px]" data-card-idx="1">
+            <div class="flex items-center justify-between pb-5 border-b border-hairline">
+              <span class="parallax-num font-display font-extrabold text-4xl sm:text-5xl text-bone/40">02</span>
+              <span class="font-mono text-[10px] tracking-[0.18em] text-ash uppercase px-2.5 py-1 border border-hairline">WEB &amp; UI/UX ENGINEERING</span>
+            </div>
+            <div class="my-6">
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-bone mb-3 leading-snug">
+                Full-Stack Web Dev &amp; UI/UX Architecture
+              </h3>
+              <p class="text-sm sm:text-base text-ash leading-relaxed">
+                Custom HTML/CSS/JS, React, and interactive frontend architectures deployed on GitHub Pages and Vercel with 100/100 performance.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-hairline font-mono text-[11px] tracking-[0.14em] text-bone/80 uppercase flex items-center justify-between">
+              <span>HTML/JS • REACT • 100/100</span>
+              <span class="text-champagne">↗</span>
+            </div>
+          </article>
+
+          <!-- Card 03 -->
+          <article class="horizontal-card bg-surface border border-hairline p-7 sm:p-9 flex flex-col justify-between min-h-[340px] sm:min-h-[390px]" data-card-idx="2">
+            <div class="flex items-center justify-between pb-5 border-b border-hairline">
+              <span class="parallax-num font-display font-extrabold text-4xl sm:text-5xl text-bone/40">03</span>
+              <span class="font-mono text-[10px] tracking-[0.18em] text-ash uppercase px-2.5 py-1 border border-hairline">AI SYSTEMS</span>
+            </div>
+            <div class="my-6">
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-bone mb-3 leading-snug">
+                AI Workflows &amp; Custom Chatbots
+              </h3>
+              <p class="text-sm sm:text-base text-ash leading-relaxed">
+                Custom Gemini API chatbots, AI-assisted content &amp; automation pipelines, and intelligent web tooling.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-hairline font-mono text-[11px] tracking-[0.14em] text-bone/80 uppercase flex items-center justify-between">
+              <span>GEMINI API • AUTOMATION</span>
+              <span class="text-champagne">↗</span>
+            </div>
+          </article>
+
+          <!-- Card 04 -->
+          <article class="horizontal-card bg-surface border border-hairline p-7 sm:p-9 flex flex-col justify-between min-h-[340px] sm:min-h-[390px]" data-card-idx="3">
+            <div class="flex items-center justify-between pb-5 border-b border-hairline">
+              <span class="parallax-num font-display font-extrabold text-4xl sm:text-5xl text-bone/40">04</span>
+              <span class="font-mono text-[10px] tracking-[0.18em] text-ash uppercase px-2.5 py-1 border border-hairline">SEARCH DOMINANCE</span>
+            </div>
+            <div class="my-6">
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-bone mb-3 leading-snug">
+                Local SEO &amp; Google Business Profile
+              </h3>
+              <p class="text-sm sm:text-base text-ash leading-relaxed">
+                Dominant local search ranking, map pack optimization, and high-converting local digital storefronts.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-hairline font-mono text-[11px] tracking-[0.14em] text-bone/80 uppercase flex items-center justify-between">
+              <span>GBP RANKING • MAP PACK</span>
+              <span class="text-champagne">↗</span>
+            </div>
+          </article>
+
+          <!-- Card 05 -->
+          <article class="horizontal-card bg-surface border border-hairline p-7 sm:p-9 flex flex-col justify-between min-h-[340px] sm:min-h-[390px]" data-card-idx="4">
+            <div class="flex items-center justify-between pb-5 border-b border-hairline">
+              <span class="parallax-num font-display font-extrabold text-4xl sm:text-5xl text-bone/40">05</span>
+              <span class="font-mono text-[10px] tracking-[0.18em] text-ash uppercase px-2.5 py-1 border border-hairline">VISUAL SYSTEMS</span>
+            </div>
+            <div class="my-6">
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-bone mb-3 leading-snug">
+                Brand Identity &amp; Creative Direction
+              </h3>
+              <p class="text-sm sm:text-base text-ash leading-relaxed">
+                High-impact visual identities, LinkedIn/social branding systems, video editing, and conversion creative.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-hairline font-mono text-[11px] tracking-[0.14em] text-bone/80 uppercase flex items-center justify-between">
+              <span>IDENTITY • SOCIAL • VIDEO</span>
+              <span class="text-champagne">↗</span>
+            </div>
+          </article>
+
+          <!-- Card 06 -->
+          <article class="horizontal-card bg-surface border border-hairline p-7 sm:p-9 flex flex-col justify-between min-h-[340px] sm:min-h-[390px]" data-card-idx="5">
+            <div class="flex items-center justify-between pb-5 border-b border-hairline">
+              <span class="parallax-num font-display font-extrabold text-4xl sm:text-5xl text-bone/40">06</span>
+              <span class="font-mono text-[10px] tracking-[0.18em] text-ash uppercase px-2.5 py-1 border border-hairline">COMMERCE &amp; DATA</span>
+            </div>
+            <div class="my-6">
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-bone mb-3 leading-snug">
+                E-Commerce &amp; Retail Growth Systems
+              </h3>
+              <p class="text-sm sm:text-base text-ash leading-relaxed">
+                End-to-end digital presence, product showcases, and analytics tracking in Excel &amp; Google Sheets.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-hairline font-mono text-[11px] tracking-[0.14em] text-bone/80 uppercase flex items-center justify-between">
+              <span>STOREFRONTS • ANALYTICS</span>
+              <span class="text-champagne">↗</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Kinetic Horizontal Progress Bar -->
+      <div class="pt-4 border-t border-hairline">
+        <div class="w-full h-[2px] bg-hairline overflow-hidden">
+          <div id="expertise-progress-bar" class="h-full bg-champagne w-0"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. SCROLL-TRIGGERED TELEMETRY MATRIX
+          (03 / QUANTIFIED IMPACT — 4-COLUMN 1PX GRID)
+  ========================================================== -->
+  <section id="impact" class="relative z-10 py-24 sm:py-32 px-5 sm:px-10 max-w-[1440px] mx-auto border-x border-b border-hairline bg-void">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 mb-10 border-b border-hairline">
+      <div>
+        <span class="font-mono text-xs tracking-[0.18em] text-champagne uppercase block mb-3">03 / QUANTIFIED IMPACT</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl uppercase tracking-[-0.03em] text-bone">
+          MEASURED <span class="font-serifItalic italic font-normal lowercase text-ash">telemetry.</span>
+        </h2>
+      </div>
+      <span class="font-mono text-[11px] tracking-[0.16em] text-ash uppercase">VERIFIED EXECUTION METRICS</span>
+    </div>
+
+    <!-- 4-Column 1px Hairline Brutalist Grid -->
+    <div id="impact-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-hairline">
+      <!-- Metric 1 -->
+      <div class="impact-card bg-surface/60 p-7 sm:p-9 border-r border-b border-hairline flex flex-col justify-between min-h-[280px]">
+        <div class="flex items-center justify-between font-mono text-[11px] text-ash">
+          <span>[M-01]</span>
+          <span class="text-champagne">TENURE</span>
+        </div>
+        <div class="my-6">
+          <div class="font-display font-extrabold text-4xl sm:text-5xl xl:text-6xl tracking-[-0.03em] text-bone mb-2">
+            <span class="count-num" data-target="2" data-suffix="+ YRS">2+ YRS</span>
+          </div>
+          <h3 class="font-sans font-bold text-base sm:text-lg text-bone">
+            Agency &amp; Freelance Execution
+          </h3>
+          <p class="text-xs sm:text-sm text-ash mt-1.5">
+            Web, marketing, creative &amp; AI delivery
+          </p>
+        </div>
+        <div class="w-full h-[2px] bg-hairline overflow-hidden">
+          <div class="impact-bar h-full bg-champagne w-0" data-fill="88%"></div>
+        </div>
+      </div>
+
+      <!-- Metric 2 -->
+      <div class="impact-card bg-surface/60 p-7 sm:p-9 border-r border-b border-hairline flex flex-col justify-between min-h-[280px]">
+        <div class="flex items-center justify-between font-mono text-[11px] text-ash">
+          <span>[M-02]</span>
+          <span class="text-champagne">REACH</span>
+        </div>
+        <div class="my-6">
+          <div class="font-display font-extrabold text-4xl sm:text-5xl xl:text-6xl tracking-[-0.03em] text-bone mb-2">
+            <span class="count-num" data-target="1200" data-comma="true" data-suffix="+">1,200+</span>
+          </div>
+          <h3 class="font-sans font-bold text-base sm:text-lg text-bone">
+            Organic LinkedIn Audience
+          </h3>
+          <p class="text-xs sm:text-sm text-ash mt-1.5">
+            500+ network &amp; B2B brand authority
+          </p>
+        </div>
+        <div class="w-full h-[2px] bg-hairline overflow-hidden">
+          <div class="impact-bar h-full bg-bone w-0" data-fill="92%"></div>
+        </div>
+      </div>
+
+      <!-- Metric 3 -->
+      <div class="impact-card bg-surface/60 p-7 sm:p-9 border-r border-b border-hairline flex flex-col justify-between min-h-[280px]">
+        <div class="flex items-center justify-between font-mono text-[11px] text-ash">
+          <span>[M-03]</span>
+          <span class="text-champagne">SPEED</span>
+        </div>
+        <div class="my-6">
+          <div class="font-display font-extrabold text-4xl sm:text-5xl xl:text-6xl tracking-[-0.03em] text-bone mb-2">
+            <span class="count-num" data-target="100" data-suffix="/100">100/100</span>
+          </div>
+          <h3 class="font-sans font-bold text-base sm:text-lg text-bone">
+            Web &amp; Campaign Architecture
+          </h3>
+          <p class="text-xs sm:text-sm text-ash mt-1.5">
+            Fast-loading responsive &amp; custom web builds
+          </p>
+        </div>
+        <div class="w-full h-[2px] bg-hairline overflow-hidden">
+          <div class="impact-bar h-full bg-champagne w-0" data-fill="100%"></div>
+        </div>
+      </div>
+
+      <!-- Metric 4 -->
+      <div class="impact-card bg-surface/60 p-7 sm:p-9 border-r border-b border-hairline flex flex-col justify-between min-h-[280px]">
+        <div class="flex items-center justify-between font-mono text-[11px] text-ash">
+          <span>[M-04]</span>
+          <span class="text-champagne">SYSTEM</span>
+        </div>
+        <div class="my-6">
+          <div class="font-display font-extrabold text-4xl sm:text-5xl xl:text-6xl tracking-[-0.03em] text-bone mb-2">
+            <span class="count-num" data-target="360" data-suffix="°">360°</span>
+          </div>
+          <h3 class="font-sans font-bold text-base sm:text-lg text-bone">
+            Full-Funnel Growth Stack
+          </h3>
+          <p class="text-xs sm:text-sm text-ash mt-1.5">
+            Ads, SEO, Full-Stack Web, Branding &amp; AI
+          </p>
+        </div>
+        <div class="w-full h-[2px] bg-hairline overflow-hidden">
+          <div class="impact-bar h-full bg-bone w-0" data-fill="96%"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. STICKY STACKING FULL-SCREEN PROJECT & SKILL PILLAR CARDS
+          (04 / SELECTED WORK & CORE PILLARS)
+  ========================================================== -->
+  <section id="work" class="relative z-10 py-24 sm:py-32 px-5 sm:px-10 max-w-[1440px] mx-auto border-x border-b border-hairline bg-void">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 mb-12 border-b border-hairline">
+      <div>
+        <span class="font-mono text-xs tracking-[0.18em] text-champagne uppercase block mb-3">04 / SELECTED WORK &amp; CORE PILLARS</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl uppercase tracking-[-0.03em] text-bone">
+          STACKED <span class="font-serifItalic italic font-normal lowercase text-ash">capabilities.</span>
+        </h2>
+      </div>
+      <span class="font-mono text-[11px] tracking-[0.16em] text-ash uppercase">
+        SCROLL TO STACK • INSPECT ARCHITECTURE ↗
+      </span>
+    </div>
+
+    <!-- Sticky Stacking Cards Container -->
+    <div id="stack-cards-container" class="relative pb-10">
+      <!-- Project Card 1 -->
+      <article class="stack-card-wrapper" data-stack-index="0">
+        <div class="stack-card-inner bg-surface border border-hairline hover:border-champagne/60 p-7 sm:p-11 lg:p-14 transition-colors duration-300 shadow-[0_-20px_60px_rgba(0,0,0,0.85)]">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-hairline font-mono text-xs tracking-[0.16em]">
+            <span class="text-champagne">PILLAR 01 / 04</span>
+            <span class="text-ash uppercase">Founder &amp; Lead Strategist • 2026</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7">
+              <span class="font-mono text-[11px] tracking-[0.16em] text-ash uppercase block mb-3">
+                abdx-marketing • Agency Platform &amp; Growth Engine
+              </span>
+              <h3 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-[-0.03em] text-bone mb-5">
+                ABDX Marketing
+              </h3>
+              <p class="text-sm sm:text-base md:text-lg text-ash leading-relaxed max-w-2xl mb-6">
+                Full-service digital marketing agency platform (<span class="text-bone font-mono text-xs">marketer-abdullah.github.io/abdx-marketing/</span>) delivering Meta Ads, Google Ads, local SEO, and high-converting web design for startups and e-commerce brands.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="font-mono text-[10px] uppercase tracking-wider px-3 py-1 border border-hairline text-bone/90">Agency Platform</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider px-3 py-1 border border-hairline text-bone/90">Growth Engine</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider px-3 py-1 border border-hairline text-bone/90">Conversion Web</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col justify-between bg-void border border-hairline p-6 sm:p-8">
+              <div class="font-mono text-[11px] tracking-[0.16em] text-ash uppercase mb-4">
+                SYSTEM ARCHITECTURE
+              </div>
+              <div class="space-y-3 font-mono text-xs text-bone/90 mb-8">
+                <div class="flex justify-between py-2 border-b border-hairline">
+                  <span class="text-ash">ROLE</span>
+                  <span>FOUNDER &amp; STRATEGIST</span>
+                </div>
+                <div class="flex justify-between py-2 border-b border-hairline">
+                  <span class="text-ash">DEPLOYMENT</span>
+                  <span>GITHUB PAGES / LIVE</span>
+                </div>
+                <div class="flex justify-between py-2">
+                  <span class="text-ash">FOCUS</span>
+                  <span class="text-champagne">FULL-FUNNEL ROAS</span>
+                </div>
+              </div>
+
+              <button type="button" data-project="abdx" class="inspect-case-btn magnetic w-full inline-flex items-center justify-between px-6 py-4 rounded-full bg-bone text-void font-mono text-xs font-semibold tracking-[0.14em] uppercase hover:bg-champagne transition-colors cursor-pointer">
+                <span>Inspect Architecture</span>
+                <span>↗</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Skill Pillar Card 2: Full-Stack Web Development & UI/UX Architecture -->
+      <article class="stack-card-wrapper" data-stack-index="1">
+        <div class="stack-card-inner bg-[#0C0C0B] border border-hairline hover:border-champagne/60 p-7 sm:p-11 lg:p-14 transition-colors duration-300 shadow-[0_-20px_60px_rgba(0,0,0,0.85)]">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-hairline font-mono text-xs tracking-[0.16em]">
+            <span class="text-champagne">PILLAR 02 / 04</span>
+            <span class="text-ash uppercase">Core Skill Pillar • Web Engineering</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7">
+              <span class="font-mono text-[11px] tracking-[0.16em] text-ash uppercase block mb-3">
+                Modern Responsive Web &amp; Custom Frontends
+              </span>
+              <h3 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-[-0.03em] text-bone mb-5">
+                Full-Stack Web Development &amp; UI/UX Architecture
+              </h3>
+              <p class="text-sm sm:text-base md:text-lg text-ash leading-relaxed max-w-2xl mb-6">
+                End-to-end engineering of modern responsive web applications, interactive frontends with HTML/CSS/JS &amp; React, conversion-focused interfaces, and high-speed GitHub Pages &amp; Vercel deployments.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="font-mono text-[10px] uppercase tracking-wider px-3 py-1 border border-hairline text-bone/90">HTML / CSS / JS</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider px-3 py-1 border border-hairline text-bone/90">Interactive UI/UX</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider px-3 py-1 border border-hairline text-bone/90">GitHub Pages &amp; Vercel</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col justify-between bg-void border border-hairline p-6 sm:p-8">
+              <div class="font-mono text-[11px] tracking-[0.16em] text-ash uppercase mb-4">
+                SYSTEM ARCHITECTURE
+              </div>
+              <div class="space-y-3 font-mono text-xs text-bone/90 mb-8">
+                <div class="flex justify-between py-2 border-b border-hairline">
+                  <span class="text-ash">DISCIPLINE</span>
+                  <span>FULL-STACK &amp; UI/UX</span>
+                </div>
+                <div class="flex justify-between py-2 border-b border-hairline">
+                  <span class="text-ash">STACK</span>
+                  <span>HTML5 / JS / REACT / TAILWIND</span>
+                </div>
+                <div class="flex justify-between py-2">
+                  <span class="text-ash">BENCHMARK</span>
+                  <span class="text-champagne">100/100 LIGHTHOUSE</span>
+                </div>
+              </div>
+
+              <button type="button" data-project="webdev" class="inspect-case-btn magnetic w-full inline-flex items-center justify-between px-6 py-4 rounded-full bg-bone text-void font-mono text-xs font-semibold tracking-[0.14em] uppercase hover:bg-champagne transition-colors cursor-pointer">
+                <span>Inspect Architecture</span>
+                <span>↗</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Skill Pillar Card 3: Performance Marketing, Paid Ads & Local SEO -->
+      <article class="stack-card-wrapper" data-stack-index="2">
+        <div class="stack-card-inner bg-[#0E0E0D] border border-hairline hover:border-champagne/60 p-7 sm:p-11 lg:p-14 transition-colors duration-300 shadow-[0_-20px_60px_rgba(0,0,0,0.85)]">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-hairline font-mono text-xs tracking-[0.16em]">
+            <span class="text-champagne">PILLAR 03 / 04</span>
+            <span class="text-ash uppercase">Core Skill Pillar • Customer Acquisition</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7">
+              <span class="font-mono text-[11px] tracking-[0.16em] text-ash uppercase block mb-3">
+                Paid Acquisition, Search Dominance &amp; Funnels
+              </span>
+              <h3 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-[-0.03em] text-bone mb-5">
+                Performance Marketing, Paid Ads &amp; Local SEO
+              </h3>
+              <p class="text-sm sm:text-base md:text-lg text-ash leading-relaxed max-w-2xl mb-6">
+                Precision Meta Ads, Google Ads, and AI-powered performance campaigns paired with Google Business Profile optimization, social media growth, and high-converting acquisition funnels for e-commerce and startups.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="font-mono text-[10px] uppercase tracking-wider px-3 py-1 border border-hairline text-bone/90">Meta &amp; Google Ads</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider px-3 py-1 border border-hairline text-bone/90">Google Business Profile</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider px-3 py-1 border border-hairline text-bone/90">Conversion Funnels</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col justify-between bg-void border border-hairline p-6 sm:p-8">
+              <div class="font-mono text-[11px] tracking-[0.16em] text-ash uppercase mb-4">
+                SYSTEM ARCHITECTURE
+              </div>
+              <div class="space-y-3 font-mono text-xs text-bone/90 mb-8">
+                <div class="flex justify-between py-2 border-b border-hairline">
+                  <span class="text-ash">DISCIPLINE</span>
+                  <span>PERFORMANCE MARKETING</span>
+                </div>
+                <div class="flex justify-between py-2 border-b border-hairline">
+                  <span class="text-ash">CERTIFICATION</span>
+                  <span>GOOGLE AI-POWERED ADS</span>
+                </div>
+                <div class="flex justify-between py-2">
+                  <span class="text-ash">CHANNELS</span>
+                  <span class="text-champagne">META • GOOGLE • GBP SEO</span>
+                </div>
+              </div>
+
+              <button type="button" data-project="marketing" class="inspect-case-btn magnetic w-full inline-flex items-center justify-between px-6 py-4 rounded-full bg-bone text-void font-mono text-xs font-semibold tracking-[0.14em] uppercase hover:bg-champagne transition-colors cursor-pointer">
+                <span>Inspect Architecture</span>
+                <span>↗</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project Card 4 -->
+      <article class="stack-card-wrapper" data-stack-index="3">
+        <div class="stack-card-inner bg-[#10100F] border border-hairline hover:border-champagne/60 p-7 sm:p-11 lg:p-14 transition-colors duration-300 shadow-[0_-20px_60px_rgba(0,0,0,0.85)]">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-hairline font-mono text-xs tracking-[0.16em]">
+            <span class="text-champagne">PILLAR 04 / 04</span>
+            <span class="text-ash uppercase">AI Workflow Builder • 2026</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7">
+              <span class="font-mono text-[11px] tracking-[0.16em] text-ash uppercase block mb-3">
+                Gemini API &amp; Frontend Automation
+              </span>
+              <h3 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-[-0.03em] text-bone mb-5">
+                Gemini AI Chatbot &amp; Automation Workflows
+              </h3>
+              <p class="text-sm sm:text-base md:text-lg text-ash leading-relaxed max-w-2xl mb-6">
+                Custom AI-powered conversational assistant and automated content/web generation pipeline built with Gemini API and modern frontend engineering.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="font-mono text-[10px] uppercase tracking-wider px-3 py-1 border border-hairline text-bone/90">Gemini API</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider px-3 py-1 border border-hairline text-bone/90">AI Workflows</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider px-3 py-1 border border-hairline text-bone/90">Frontend Engineering</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col justify-between bg-void border border-hairline p-6 sm:p-8">
+              <div class="font-mono text-[11px] tracking-[0.16em] text-ash uppercase mb-4">
+                SYSTEM ARCHITECTURE
+              </div>
+              <div class="space-y-3 font-mono text-xs text-bone/90 mb-8">
+                <div class="flex justify-between py-2 border-b border-hairline">
+                  <span class="text-ash">ROLE</span>
+                  <span>AI WORKFLOW BUILDER</span>
+                </div>
+                <div class="flex justify-between py-2 border-b border-hairline">
+                  <span class="text-ash">MODEL</span>
+                  <span>GEMINI API SUITE</span>
+                </div>
+                <div class="flex justify-between py-2">
+                  <span class="text-ash">OUTPUT</span>
+                  <span class="text-champagne">AUTOMATED PIPELINES</span>
+                </div>
+              </div>
+
+              <button type="button" data-project="gemini" class="inspect-case-btn magnetic w-full inline-flex items-center justify-between px-6 py-4 rounded-full bg-bone text-void font-mono text-xs font-semibold tracking-[0.14em] uppercase hover:bg-champagne transition-colors cursor-pointer">
+                <span>Inspect Architecture</span>
+                <span>↗</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       8. SCROLL-SCRUBBED MONUMENTAL FOOTER (05 / INITIATE)
+  ========================================================== -->
+  <footer id="contact" class="relative z-10 pt-24 sm:pt-36 pb-10 px-5 sm:px-10 max-w-[1440px] mx-auto border-x border-hairline bg-void overflow-hidden">
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-10 border-b border-hairline font-mono text-xs tracking-[0.18em] uppercase">
+      <span class="text-champagne">05 / INITIATE</span>
+      <span class="text-ash">GUJRANWALA, PK — GMT+5</span>
+    </div>
+
+    <!-- Giant Scrubbed Display Typography -->
+    <div class="mb-14 sm:mb-20 overflow-hidden">
+      <h2 id="footer-monumental-text" class="font-display font-extrabold uppercase tracking-[-0.045em] leading-[0.88] text-[3.4rem] sm:text-7xl md:text-8xl lg:text-[8.5rem] xl:text-[10.5rem] text-bone will-change-transform">
+        LET'S <span class="font-serifItalic italic font-normal lowercase tracking-normal text-champagne">build.</span>
+      </h2>
+    </div>
+
+    <!-- Email Copy & Direct Links Row -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center py-8 border-y border-hairline">
+      <div class="lg:col-span-6">
+        <button id="copy-email-btn" type="button" class="magnetic group w-full sm:w-auto inline-flex items-center justify-between gap-4 px-6 sm:px-8 py-4 rounded-full bg-bone text-void font-mono text-xs sm:text-sm font-semibold tracking-[0.12em] uppercase hover:bg-champagne transition-colors duration-300 cursor-pointer">
+          <span id="copy-email-text">abdullah@abdxmarketing.com</span>
+          <span id="copy-email-badge" class="px-2.5 py-0.5 rounded-full bg-void text-bone text-[10px] tracking-[0.16em]">COPY</span>
+        </button>
+      </div>
+
+      <div class="lg:col-span-6 flex flex-wrap items-center lg:justify-end gap-3 sm:gap-4 font-mono text-xs tracking-[0.14em] uppercase">
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="magnetic px-5 py-3.5 rounded-full border border-hairline hover:border-bone text-bone transition-colors">
+          LINKEDIN ↗
+        </a>
+        <a href="https://marketer-abdullah.github.io/abdx-marketing/" target="_blank" rel="noopener noreferrer" class="magnetic px-5 py-3.5 rounded-full border border-champagne/60 hover:border-champagne text-champagne transition-colors">
+          ABDX MARKETING ↗
+        </a>
+        <a href="https://github.com/marketer-abdullah" target="_blank" rel="noopener noreferrer" class="magnetic px-5 py-3.5 rounded-full border border-hairline hover:border-bone text-bone transition-colors">
+          GITHUB ↗
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom Metadata Bar -->
+    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] tracking-[0.15em] text-ash uppercase">
+      <span>© 2026 ABDULLAH SHEIKH — ABDX MARKETING</span>
+      <span>GUJRANWALA, PK — GMT+5</span>
+      <a href="#hero-track" class="hover:text-bone transition-colors">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       SLIDE-OVER CASE STUDY SPECIFICATION DRAWER
+  ========================================================== -->
+  <div id="case-drawer-backdrop" class="spec-backdrop fixed inset-0 z-[95] bg-void/80 backdrop-blur-sm flex justify-end" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="spec-drawer w-full max-w-2xl bg-surface border-l border-hairline h-full overflow-y-auto p-6 sm:p-10 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between pb-6 mb-8 border-b border-hairline font-mono text-xs tracking-[0.16em]">
+          <span id="drawer-index" class="text-champagne">PILLAR 01 / 04</span>
+          <button id="close-drawer-btn" type="button" class="px-3.5 py-1.5 rounded-full border border-hairline hover:border-bone text-bone uppercase cursor-pointer">
+            CLOSE [ESC] ✕
+          </button>
+        </div>
+
+        <span id="drawer-role" class="font-mono text-xs tracking-[0.18em] text-ash uppercase block mb-3">
+          ROLE &amp; YEAR
+        </span>
+
+        <h3 id="drawer-title" class="font-display font-extrabold text-3xl sm:text-5xl tracking-[-0.03em] text-bone mb-6">
+          Project Title
+        </h3>
+
+        <p id="drawer-summary" class="text-base sm:text-lg text-ash leading-relaxed mb-8 pb-8 border-b border-hairline">
+          Summary text.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8 pb-8 border-b border-hairline">
+          <div>
+            <span class="font-mono text-[11px] tracking-[0.16em] text-champagne uppercase block mb-3">DELIVERABLES</span>
+            <ul id="drawer-deliverables" class="space-y-2.5 text-sm text-bone/90"></ul>
+          </div>
+          <div>
+            <span class="font-mono text-[11px] tracking-[0.16em] text-champagne uppercase block mb-3">IMPACT &amp; OUTCOME</span>
+            <p id="drawer-outcome" class="text-sm text-ash leading-relaxed"></p>
+          </div>
+        </div>
+
+        <div class="mb-10">
+          <span class="font-mono text-[11px] tracking-[0.16em] text-ash uppercase block mb-3">STACK &amp; CHANNELS</span>
+          <div id="drawer-tags" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
+        <a id="drawer-live-link" href="https://marketer-abdullah.github.io/abdx-marketing/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-bone text-void font-mono text-xs font-semibold tracking-[0.14em] uppercase hover:bg-champagne transition-colors">
+          <span>OPEN LIVE PROJECT</span>
+          <span>↗</span>
+        </a>
+        <a href="#contact" id="drawer-contact-btn" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full border border-hairline hover:border-bone font-mono text-xs tracking-[0.14em] text-bone uppercase transition-colors">
+          <span>START SIMILAR PROJECT</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Banner for Email Copy -->
+  <div id="copy-toast" class="fixed bottom-6 right-6 z-[120] px-5 py-3 rounded-full bg-bone text-void font-mono text-xs font-semibold tracking-[0.14em] uppercase shadow-2xl border border-hairline">
+    COPIED ✓ — abdullah@abdxmarketing.com
+  </div>
+
+  <!-- Hidden Textarea for Safe Clipboard Copy -->
+  <textarea id="clipboard-buffer" class="sr-only" aria-hidden="true">abdullah@abdxmarketing.com</textarea>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         1. TERMINAL BOOT PRELOADER & HERO ENTRANCE
+      ========================================================== */
+      const preloader = document.getElementById('preloader');
+      const loaderBar = document.getElementById('loader-bar');
+      const loaderNum = document.getElementById('loader-num');
+      const heroEntrances = document.querySelectorAll('.hero-entrance');
+
+      if (window.gsap) {
+        gsap.set(heroEntrances, { yPercent: 110, opacity: 0 });
+      }
+
+      let bootProgress = 0;
+      const bootTimer = setInterval(() => {
+        bootProgress += Math.floor(Math.random() * 20) + 14;
+        if (bootProgress >= 100) {
+          bootProgress = 100;
+          clearInterval(bootTimer);
+          if (loaderBar) loaderBar.style.width = '100%';
+          if (loaderNum) loaderNum.textContent = '100%';
+
+          setTimeout(() => {
+            if (preloader) preloader.classList.add('is-complete');
+            animateHeroEntrance();
+          }, 200);
+        } else {
+          if (loaderBar) loaderBar.style.width = bootProgress + '%';
+          if (loaderNum) loaderNum.textContent = String(bootProgress).padStart(2, '0') + '%';
+        }
+      }, 42);
+
+      function animateHeroEntrance() {
+        if (window.gsap) {
+          gsap.to(heroEntrances, {
+            yPercent: 0,
+            opacity: 1,
+            duration: 1.0,
+            stagger: 0.1,
+            ease: 'power4.out'
+          });
+        } else {
+          heroEntrances.forEach(el => {
+            el.style.transform = 'translateY(0)';
+            el.style.opacity = '1';
+          });
+        }
+      }
+
+      /* =========================================================
+         2. LIVE ASIA/KARACHI (GMT+5) CLOCK
+      ========================================================== */
+      const clockEl = document.getElementById('live-clock');
+      function updateClock() {
+        if (!clockEl) return;
+        try {
+          const now = new Date();
+          const fmt = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Karachi',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+          });
+          clockEl.textContent = `LOCAL ${fmt.format(now)} GMT+5`;
+        } catch (err) {
+          clockEl.textContent = `LOCAL ${new Date().toTimeString().slice(0, 8)} GMT+5`;
+        }
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      /* =========================================================
+         3. LENIS SMOOTH SCROLL + TOP 1PX PROGRESS BAR
+      ========================================================== */
+      let lenis = null;
+      let scrollVelocity = 0;
+
+      if (window.Lenis) {
+        lenis = new Lenis({
+          duration: 1.15,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true
+        });
+
+        lenis.on('scroll', (e) => {
+          scrollVelocity = e.velocity || 0;
+          if (window.ScrollTrigger) ScrollTrigger.update();
+        });
+
+        function raf(time) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+      }
+
+      const topProgressBar = document.getElementById('scroll-progress-bar');
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) : 0;
+        if (topProgressBar) topProgressBar.style.width = pct + '%';
+      }, { passive: true });
+
+      /* =========================================================
+         4. DUAL COUNTER-SCROLLING VELOCITY MARQUEE BAND
+      ========================================================== */
+      const row1Tracks = document.querySelectorAll('#marquee-row-1 .marquee-track');
+      const row2Tracks = document.querySelectorAll('#marquee-row-2 .marquee-track');
+      let pos1 = 0;
+      let pos2 = -100;
+      let dampedVel = 0;
+
+      function tickMarquee() {
+        dampedVel += (scrollVelocity - dampedVel) * 0.12;
+        const boost = Math.min(3.5, Math.abs(dampedVel) * 0.05);
+        const skew = Math.max(-5.5, Math.min(5.5, dampedVel * 0.14));
+
+        pos1 -= (0.042 + boost * 0.06);
+        if (pos1 <= -100) pos1 = 0;
+
+        pos2 += (0.038 + boost * 0.055);
+        if (pos2 >= 0) pos2 = -100;
+
+        row1Tracks.forEach(t => {
+          t.style.transform = `translate3d(${pos1}%, 0, 0) skewX(${-skew}deg)`;
+        });
+        row2Tracks.forEach(t => {
+          t.style.transform = `translate3d(${pos2}%, 0, 0) skewX(${skew}deg)`;
+        });
+
+        requestAnimationFrame(tickMarquee);
+      }
+      requestAnimationFrame(tickMarquee);
+
+      /* =========================================================
+         5. TOKENIZE MANIFESTO WORDS FOR SCRUBBED ILLUMINATION
+      ========================================================== */
+      const manifestoEl = document.getElementById('manifesto-text');
+      if (manifestoEl) {
+        const words = manifestoEl.textContent.trim().split(/\s+/);
+        manifestoEl.innerHTML = words
+          .map(w => `<span class="manifesto-word">${w}</span>`)
+          .join(' ');
+      }
+
+      /* =========================================================
+         6. GSAP + SCROLLTRIGGER PINNED & SCRUBBED CHOREOGRAPHY
+      ========================================================== */
+      if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+
+        // STAGE 2: Pinned 180vh Hero Scroll-Scrubbed Exit
+        const heroExitTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: '#hero-track',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.5
+          }
+        });
+
+        heroExitTl
+          .to('#hero-line-1', { xPercent: -16, opacity: 0.12, ease: 'none' }, 0)
+          .to('#hero-line-2', { xPercent: 18, opacity: 0.12, ease: 'none' }, 0)
+          .to('#hero-line-3', { xPercent: -14, opacity: 0.12, ease: 'none' }, 0)
+          .to('#hero-sub-row', { y: -32, opacity: 0, ease: 'none' }, 0)
+          .to('#hero-stage-content', { scale: 0.94, ease: 'none' }, 0);
+
+        // STAGE 4: Pinned 200vh Scroll-Scrubbed Word-by-Word Manifesto
+        const manifestoWords = gsap.utils.toArray('.manifesto-word');
+        const manifestoPctEl = document.getElementById('manifesto-pct');
+        const manifestoBarEl = document.getElementById('manifesto-bar');
+
+        if (manifestoWords.length) {
+          gsap.to(manifestoWords, {
+            opacity: 1,
+            stagger: 0.1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#about-track',
+              start: 'top top',
+              end: 'bottom bottom',
+              scrub: 0.35,
+              onUpdate: (self) => {
+                const pct = Math.round(self.progress * 100);
+                if (manifestoPctEl) manifestoPctEl.textContent = String(pct).padStart(2, '0') + '%';
+                if (manifestoBarEl) manifestoBarEl.style.width = pct + '%';
+              }
+            }
+          });
+        }
+
+        // STAGE 5: Pinned Horizontal Scroll-Scrubbed Expertise Track
+        const expertiseRail = document.getElementById('expertise-horizontal-rail');
+        const expertiseProgressBar = document.getElementById('expertise-progress-bar');
+        const expertiseCounter = document.getElementById('expertise-active-counter');
+        const expertiseCards = gsap.utils.toArray('.horizontal-card');
+        const parallaxNums = gsap.utils.toArray('.parallax-num');
+
+        if (expertiseRail) {
+          const getMaxTranslate = () => {
+            const parentWidth = expertiseRail.parentElement.offsetWidth;
+            return Math.max(0, expertiseRail.scrollWidth - parentWidth + 32);
+          };
+
+          gsap.to(expertiseRail, {
+            x: () => -getMaxTranslate(),
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#expertise-track',
+              start: 'top top',
+              end: 'bottom bottom',
+              scrub: 0.45,
+              invalidateOnRefresh: true,
+              onUpdate: (self) => {
+                const p = self.progress;
+                if (expertiseProgressBar) {
+                  expertiseProgressBar.style.width = (p * 100) + '%';
+                }
+                const activeIdx = Math.min(
+                  expertiseCards.length - 1,
+                  Math.floor(p * expertiseCards.length)
+                );
+                if (expertiseCounter) {
+                  expertiseCounter.textContent = `0${activeIdx + 1} / 0${expertiseCards.length}`;
+                }
+                expertiseCards.forEach((card, idx) => {
+                  const numEl = card.querySelector('.parallax-num');
+                  if (idx === activeIdx) {
+                    card.classList.add('is-active');
+                    if (numEl) numEl.classList.replace('text-bone/40', 'text-champagne');
+                  } else {
+                    card.classList.remove('is-active');
+                    if (numEl) numEl.classList.replace('text-champagne', 'text-bone/40');
+                  }
+                });
+                parallaxNums.forEach((num, idx) => {
+                  const offset = (p - idx * 0.16) * 28;
+                  num.style.transform = `translateX(${offset}px)`;
+                });
+              }
+            }
+          });
+        }
+
+        // STAGE 6: Telemetry Matrix Count-Up & Bar Fill
+        gsap.from('.impact-card', {
+          y: 36,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '#impact-grid',
+            start: 'top 82%',
+            once: true
+          }
+        });
+
+        document.querySelectorAll('.count-num').forEach(el => {
+          const target = parseFloat(el.dataset.target || '0');
+          const suffix = el.dataset.suffix || '';
+          const useComma = el.dataset.comma === 'true';
+          const obj = { val: 0 };
+
+          ScrollTrigger.create({
+            trigger: el,
+            start: 'top 88%',
+            once: true,
+            onEnter: () => {
+              gsap.to(obj, {
+                val: target,
+                duration: 1.5,
+                ease: 'power2.out',
+                onUpdate: () => {
+                  const rounded = Math.round(obj.val);
+                  const str = useComma ? rounded.toLocaleString('en-US') : String(rounded);
+                  el.textContent = str + suffix;
+                }
+              });
+            }
+          });
+        });
+
+        document.querySelectorAll('.impact-bar').forEach(bar => {
+          const fill = bar.dataset.fill || '100%';
+          gsap.to(bar, {
+            width: fill,
+            duration: 1.35,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: bar,
+              start: 'top 90%',
+              once: true
+            }
+          });
+        });
+
+        // STAGE 7: Sticky Stacking Full-Screen Project Cards (Scale & Dim Underneath)
+        const stackWrappers = gsap.utils.toArray('.stack-card-wrapper');
+        stackWrappers.forEach((wrapper, idx) => {
+          const nextWrapper = stackWrappers[idx + 1];
+          const innerCard = wrapper.querySelector('.stack-card-inner');
+          if (nextWrapper && innerCard) {
+            gsap.to(innerCard, {
+              scale: 0.94,
+              opacity: 0.42,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: nextWrapper,
+                start: 'top 85%',
+                end: 'top 120px',
+                scrub: 0.4
+              }
+            });
+          }
+        });
+
+        // STAGE 8: Scroll-Scrubbed Monumental Footer Scale & Reveal
+        gsap.fromTo('#footer-monumental-text',
+          { scale: 0.84, y: 60, opacity: 0.15 },
+          {
+            scale: 1,
+            y: 0,
+            opacity: 1,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '#contact',
+              start: 'top 88%',
+              end: 'top 35%',
+              scrub: 0.5
+            }
+          }
+        );
+      }
+
+      /* =========================================================
+         7. CURSOR SPOTLIGHT & MAGNETIC INTERACTIONS
+      ========================================================== */
+      window.addEventListener('mousemove', (e) => {
+        document.documentElement.style.setProperty('--mouse-x', e.clientX + 'px');
+        document.documentElement.style.setProperty('--mouse-y', e.clientY + 'px');
+      }, { passive: true });
+
+      document.querySelectorAll('.magnetic').forEach(el => {
+        el.addEventListener('mousemove', (e) => {
+          const rect = el.getBoundingClientRect();
+          const dx = e.clientX - rect.left - rect.width / 2;
+          const dy = e.clientY - rect.top - rect.height / 2;
+          el.style.transform = `translate(${dx * 0.16}px, ${dy * 0.2}px)`;
+        });
+        el.addEventListener('mouseleave', () => {
+          el.style.transform = 'translate(0px, 0px)';
+        });
+      });
+
+      /* =========================================================
+         8. SLIDE-OVER CASE STUDY SPECIFICATION DRAWER
+      ========================================================== */
+      const CASE_STUDIES = {
+        abdx: {
+          index: 'PILLAR 01 / 04',
+          role: 'Founder & Lead Strategist • 2026',
+          title: 'ABDX Marketing — Agency Platform & Growth Engine',
+          summary: 'Full-service digital marketing agency platform (marketer-abdullah.github.io/abdx-marketing/) delivering Meta Ads, Google Ads, local SEO, and high-converting web design for startups and e-commerce brands.',
+          deliverables: [
+            'Agency Web Architecture & Conversion Funnel Design',
+            'Meta & Google AI-Powered Performance Ad Systems',
+            'Local SEO & Google Business Profile Optimization',
+            'Social Media Management & Brand Creative Direction'
+          ],
+          outcome: 'Engineered a unified agency platform connecting paid traffic acquisition directly to high-converting web storefronts.',
+          tags: ['Agency Platform', 'Growth Engine', 'Meta & Google Ads', 'Local SEO', 'GitHub Pages'],
+          liveUrl: 'https://marketer-abdullah.github.io/abdx-marketing/'
+        },
+        webdev: {
+          index: 'PILLAR 02 / 04',
+          role: 'Core Skill Pillar • Web & UI/UX Architecture',
+          title: 'Full-Stack Web Development & UI/UX Architecture',
+          summary: 'Custom-built responsive websites, interactive frontend experiences, and conversion-engineered web applications crafted with clean HTML/CSS/JS, React, and Tailwind CSS and deployed on GitHub Pages and Vercel.',
+          deliverables: [
+            'Responsive Mobile-First UI/UX Design & Prototyping',
+            'Custom HTML5, CSS3, JavaScript & React Frontend Builds',
+            'Interactive Scroll Choreography & Micro-Interactions',
+            'Zero-Downtime GitHub Pages & Vercel Production Deployments'
+          ],
+          outcome: 'Delivers fast-loading, 100/100 Lighthouse-optimized digital storefronts engineered to turn visitors into qualified leads.',
+          tags: ['HTML/CSS/JS', 'React', 'UI/UX Architecture', 'Conversion Design', 'Vercel & GitHub Pages'],
+          liveUrl: 'https://marketer-abdullah.github.io/abdx-marketing/'
+        },
+        marketing: {
+          index: 'PILLAR 03 / 04',
+          role: 'Core Skill Pillar • Paid Acquisition & Local SEO',
+          title: 'Performance Marketing, Paid Ads & Local SEO',
+          summary: 'Full-funnel customer acquisition systems combining Meta Ads, Google AI-Powered Performance Ads, Google Business Profile (GBP) map-pack dominance, and social media growth for e-commerce and ambitious startups.',
+          deliverables: [
+            'Meta Ads & Google Ads Full-Funnel Campaign Architecture',
+            'Google Business Profile (GBP) & Local Search Optimization',
+            'Conversion Tracking, Pixel Setup & ROAS Attribution',
+            'Social Media Content Strategy & High-Converting Ad Creatives'
+          ],
+          outcome: 'Drives measurable customer acquisition, local search visibility, and scalable return on ad spend across paid and organic channels.',
+          tags: ['Meta Ads', 'Google Ads', 'Local SEO', 'Google Business Profile', 'Conversion Funnels'],
+          liveUrl: 'https://marketer-abdullah.github.io/abdx-marketing/'
+        },
+        gemini: {
+          index: 'PILLAR 04 / 04',
+          role: 'AI Workflow Builder • 2026',
+          title: 'Gemini AI Chatbot & Automation Workflows',
+          summary: 'Custom AI-powered conversational assistant and automated content/web generation pipeline built with Gemini API and modern frontend engineering.',
+          deliverables: [
+            'Gemini API Conversational Assistant Architecture',
+            'Automated Content & Web Generation Workflows',
+            'Structured Prompt Engineering & Context Pipelines',
+            'Modern Responsive Web Application Interface'
+          ],
+          outcome: 'Streamlined content production and automated interactive customer support via custom Gemini API workflows.',
+          tags: ['Gemini API', 'AI Automation', 'Prompt Engineering', 'Frontend Web App'],
+          liveUrl: 'https://github.com/marketer-abdullah'
+        }
+      };
+
+      const backdrop = document.getElementById('case-drawer-backdrop');
+      const closeBtn = document.getElementById('close-drawer-btn');
+      const contactBtn = document.getElementById('drawer-contact-btn');
+
+      function openCaseDrawer(key) {
+        const item = CASE_STUDIES[key];
+        if (!item || !backdrop) return;
+
+        document.getElementById('drawer-index').textContent = item.index;
+        document.getElementById('drawer-role').textContent = item.role;
+        document.getElementById('drawer-title').textContent = item.title;
+        document.getElementById('drawer-summary').textContent = item.summary;
+        document.getElementById('drawer-outcome').textContent = item.outcome;
+        document.getElementById('drawer-live-link').href = item.liveUrl;
+
+        document.getElementById('drawer-deliverables').innerHTML = item.deliverables
+          .map(d => `<li class="flex items-start gap-2"><span class="text-champagne font-mono">→</span><span>${d}</span></li>`)
+          .join('');
+
+        document.getElementById('drawer-tags').innerHTML = item.tags
+          .map(t => `<span class="font-mono text-[11px] uppercase tracking-wider px-3 py-1 border border-hairline text-bone/90">${t}</span>`)
+          .join('');
+
+        backdrop.classList.add('is-open');
+        if (lenis) lenis.stop();
+      }
+
+      function closeCaseDrawer() {
+        if (!backdrop) return;
+        backdrop.classList.remove('is-open');
+        if (lenis) lenis.start();
+      }
+
+      document.querySelectorAll('.inspect-case-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openCaseDrawer(btn.dataset.project);
+        });
+      });
+
+      if (closeBtn) closeBtn.addEventListener('click', closeCaseDrawer);
+      if (contactBtn) contactBtn.addEventListener('click', closeCaseDrawer);
+      if (backdrop) {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) closeCaseDrawer();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeCaseDrawer();
+      });
+
+      /* =========================================================
+         9. EMAIL COPY WITH COPIED ✓ TOAST
+      ========================================================== */
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      const copyEmailBadge = document.getElementById('copy-email-badge');
+      const copyToast = document.getElementById('copy-toast');
+      const clipboardBuffer = document.getElementById('clipboard-buffer');
+      let toastTimeout = null;
+
+      if (copyEmailBtn && clipboardBuffer) {
+        copyEmailBtn.addEventListener('click', () => {
+          try {
+            clipboardBuffer.select();
+            clipboardBuffer.setSelectionRange(0, 99999);
+            document.execCommand('copy');
+          } catch (err) {
+            // Fallback handled visually
+          }
+
+          if (copyEmailBadge) copyEmailBadge.textContent = 'COPIED ✓';
+          if (copyToast) copyToast.classList.add('is-visible');
+
+          clearTimeout(toastTimeout);
+          toastTimeout = setTimeout(() => {
+            if (copyEmailBadge) copyEmailBadge.textContent = 'COPY';
+            if (copyToast) copyToast.classList.remove('is-visible');
+          }, 2500);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
